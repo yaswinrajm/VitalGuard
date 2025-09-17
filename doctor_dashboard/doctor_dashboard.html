@@ -1,22 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Doctor Dashboard - RuralMed</title>
-    <style>
-        .request-card { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
-        .request-card h3 { margin: 0; }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Vital Guard</title>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <h1>Welcome, Doctor!</h1>
-    <h2>Your Pending Appointment Requests</h2>
-    <div id="requests-container">
+<div id="navbar-placeholder"></div>
+<div class="container">
+    <h1>Doctor Dashboard</h1>
+    <main class="dashboard-layout">
+        <div class="column">
+            <h2>Pending Requests</h2>
+            <div id="pending-requests-container"></div>
         </div>
-
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
-
-    <script src="doctor_dashboard.js"></script>
+        <div class="column">
+            <h2>Upcoming Appointments</h2>
+            <div id="upcoming-appointments-container"></div>
+        </div>
+        <div class="column">
+            <h2>Completed History</h2>
+            <div id="completed-appointments-container"></div>
+        </div>
+    </main>
+</div>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-storage-compat.js"></script>
+<script src="/js/navbar.js"></script>
+<script src="doctor_dashboard.js"></script>
 </body>
 </html>

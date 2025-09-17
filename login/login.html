@@ -1,19 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>RuralMed - Login</title>
-  </head>
-  <body>
-    <h1>Login to RuralMed</h1>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Vital Guard</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<div class="container" style="max-width: 500px; margin-top: 5vh;">
+    <h2>Login</h2>
     <input type="email" id="email" placeholder="Email" />
     <input type="password" id="password" placeholder="Password" />
     <button id="loginButton">Login</button>
     <p id="message"></p>
-
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
-
-    <script src="login.js"></script>
-  </body>
+    <div class="register-link" style="margin-top: 20px;">
+        <p>Don't have an account? <a href="../registration/registration.html">Register here</a></p>
+    </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+<script src="/js/navbar.js"></script>
+<script src="login.js"></script>
+</body>
 </html>

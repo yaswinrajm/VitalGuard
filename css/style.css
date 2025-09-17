@@ -1,0 +1,207 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- Sophisticated Color & Style Variables --- */
+:root {
+    --primary-color: #2a9d8f;
+    --primary-dark: #217a6f;
+    --secondary-color: #e9c46a;
+    --background-color: #f0f2f5;
+    --text-color: #333;
+    --text-light: #555;
+    --card-bg-color: #ffffff;
+    --border-color: #e0e0e0;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.12);
+    --font-family: 'Poppins', sans-serif;
+}
+
+/* --- General & Reset Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding: 80px 2em 2em 2em; /* Add padding to top for fixed navbar */
+}
+
+/* --- Navigation Bar Styles --- */
+.main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #264653;
+    padding: 0 2em;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+.nav-brand a {
+    color: white;
+    font-size: 1.5em;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-brand a:hover {
+    color: var(--secondary-color);
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    color: #ffffff;
+}
+
+.nav-signout-btn {
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 8px 15px !important;
+    border-radius: 20px !important;
+    cursor: pointer;
+    font-weight: 600 !important;
+    transition: background-color 0.3s, color 0.3s;
+    margin: 0 !important;
+}
+
+.nav-signout-btn:hover {
+    background-color: white !important;
+    color: #264653 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+
+/* --- Main Layout Containers --- */
+.container {
+    background-color: var(--card-bg-color);
+    padding: 2em 2.5em;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.dashboard-layout {
+    display: flex;
+    gap: 2em;
+    align-items: flex-start;
+    text-align: left;
+    margin-top: 2em;
+}
+
+.column {
+    flex: 1;
+    min-width: 0;
+}
+
+/* --- Typography --- */
+h1 { font-size: 2.2em; font-weight: 700; color: var(--primary-dark); }
+h2 { font-size: 1.6em; font-weight: 600; color: var(--primary-color); border-bottom: 2px solid var(--border-color); padding-bottom: 0.5em; margin-bottom: 1em; margin-top: 0; }
+h3 { font-size: 1.2em; font-weight: 600; color: #264653; }
+h4 { font-size: 1em; font-weight: 600; color: var(--text-light); margin-bottom: 0.5em; }
+p { line-height: 1.7; color: var(--text-light); }
+a { color: var(--primary-color); text-decoration: none; font-weight: 600; }
+a:hover { color: var(--primary-dark); }
+
+/* --- Forms & Inputs --- */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 1em;
+    font-family: var(--font-family);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+}
+
+button, input[type="file"]::file-selector-button {
+    background: linear-gradient(45deg, var(--primary-color), #2ec4b6);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-top: 10px;
+}
+
+button:hover, input[type="file"]::file-selector-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+button:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* --- Cards --- */
+.doctor-card, .request-card {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    padding: 1.5em;
+    margin: 1em 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.doctor-card:hover, .request-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* --- Status Badges --- */
+.status-badge {
+    padding: 0.25em 0.75em;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: white;
+    display: inline-block;
+}
+
+.status-pending { background-color: #fca311; }
+.status-confirmed { background-color: #2a9d8f; }
+.status-completed { background-color: #6c757d; }
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    body { padding: 60px 1em 1em 1em; }
+    .container { padding: 1.5em; }
+    .dashboard-layout { flex-direction: column; }
+    h1 { font-size: 1.8em; }
+    h2 { font-size: 1.3em; }
+    .main-nav { padding: 0 1em; }
+    .nav-user span { display: none; }
+}

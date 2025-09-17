@@ -1,28 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>RuralMed - Dashboard</title>
-    <style>
-      .doctor-card {
-        border: 1px solid #ccc;
-        padding: 10px;
-        margin-bottom: 10px;
-        border-radius: 5px;
-      }
-      .doctor-card h3 {
-        margin: 0;
-      }
-    </style>
-  </head>
-  <body>
-    <h1>Welcome, Patient!</h1>
-    <h2>Available Doctors</h2>
-    <div id="doctor-list-container"></div>
-
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
-
-    <script src="dashboard.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Vital Guard</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<div class="container">
+  <h1>Patient Dashboard</h1>
+  <main class="dashboard-layout">
+    <div class="column">
+      <h2>Available Doctors</h2>
+      <div id="doctor-list-container"></div>
+    </div>
+    <div class="column">
+      <h2>My Appointments</h2>
+      <div id="my-appointments-container"></div>
+    </div>
+  </main>
+</div>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+<script src="/js/navbar.js"></script>
+<script src="dashboard.js"></script>
+</body>
 </html>
