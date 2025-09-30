@@ -6,7 +6,9 @@ const firebaseConfig = {apiKey: "AIzaSyCaJYPNxUXLIAjXGJVS4R9hvLeXNXj7yjg",
                             messagingSenderId: "246871415824",
                             appId: "1:246871415824:web:a16171bfb399653ee2fe95"};
 
-firebase.initializeApp(firebaseConfig);
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
 const auth = firebase.auth();
 const db = firebase.firestore();
 
@@ -26,10 +28,15 @@ loginButton.addEventListener('click', () => {
             if (userDoc.exists) {
                 const userData = userDoc.data();
                 messageEl.textContent = 'Login Successful! Redirecting...';
+
+                const urlParams = new URLSearchParams(window.location.search);
+                const lang = urlParams.get('lang') || 'en';
+                const langParam = `?lang=${lang}`;
+
                 if (userData.role === 'doctor') {
-                    window.location.href = '../doctor_dashboard/doctor_dashboard.html';
+                    window.location.href = `../doctor_dashboard/doctor_dashboard.html${langParam}`;
                 } else {
-                    window.location.href = '../dashboard/dashboard.html';
+                    window.location.href = `../dashboard/dashboard.html${langParam}`;
                 }
             } else {
                 throw new Error("User data not found in database.");

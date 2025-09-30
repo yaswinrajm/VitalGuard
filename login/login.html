@@ -1,27 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Vital Guard</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-translate-key="login_title">Login - Vital Guard</title>
+    <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
 <div id="navbar-placeholder"></div>
 <div class="container" style="max-width: 500px; margin-top: 5vh;">
-    <h2>Login</h2>
-    <input type="email" id="email" placeholder="Email" />
-    <input type="password" id="password" placeholder="Password" />
-    <button id="loginButton">Login</button>
+    <h2 data-translate-key="login_title">Login</h2>
+    <input type="email" id="email" placeholder="Email" data-translate-key="email_placeholder" />
+    <input type="password" id="password" placeholder="Password" data-translate-key="password_placeholder" />
+    <button id="loginButton" data-translate-key="login_button">Login</button>
     <p id="message"></p>
     <div class="register-link" style="margin-top: 20px;">
-        <p>Don't have an account? <a href="../registration/registration.html">Register here</a></p>
+        <p data-translate-key="login_no_account">
+            Don't have an account?
+            <a href="../registration/registration.html?lang=en" data-translate-key="login_register_here">Register here</a>
+        </p>
     </div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
-<script src="/js/navbar.js"></script>
+<script src="/js/translator.js" defer></script>
+<script src="/js/navbar.js" defer></script>
 <script src="login.js"></script>
 </body>
 </html>

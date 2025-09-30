@@ -1,17 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Video Consultation - Vital Guard</title>
     <style>
-        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; }
-        #jitsi-container { height: 100%; width: 100%; }
+        html, body { margin:0; padding:0; height:100%; }
+        body { background:#f4f7fa; }
+        #jitsi-container { width:100vw; height:100vh; }
+        .video-error {
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          height:100vh;
+          font-family: 'Poppins', sans-serif;
+          color:#264653;
+          font-size:1.4rem;
+          text-align:center;
+          padding: 20px;
+        }
     </style>
 </head>
 <body>
 <div id="jitsi-container"></div>
-<script src='https://meet.jit.si/external_api.js'></script>
-<script src="video_call.js"></script>
+
+<script src="https://meet.jit.si/external_api.js"></script>
+<script>
+    window.onload = function () {
+      const container = document.getElementById('jitsi-container');
+      const urlParams = new URLSearchParams(window.location.search);
+      const roomParam = urlParams.get('room');
+
+      if (!roomParam) {
+        container.innerHTML =
+          '<div class="video-error">Error: No room specified. Please return to dashboard.</div>';
+        return;
+      }
+
+      const roomName = 'vitalguard-sih-' + roomParam;
+      const domain = 'meet.jit.si';
+
+      const options = {
+        roomName: roomName,
+        parentNode: container,
+        width: '100%',
+        height: '100%',
+        configOverwrite: {
+          startWithAudioMuted: false,
+          startWithVideoMuted: false,
+          enableWelcomePage: false,
+        },
+        interfaceConfigOverwrite: {
+          SHOW_JITSI_WATERMARK: false,
+          SHOW_WATERMARK_FOR_GUESTS: false,
+          SHOW_BRAND_WATERMARK: false,
+          SHOW_DEEP_LINKING_IMAGE: false,
+          DISABLE_JOIN_LEAVE_NOTIFICATIONS: true,
+          SHOW_CHROME_EXTENSION_BANNER: false,
+        },
+      };
+
+      try {
+        const api = new JitsiMeetExternalAPI(domain, options);
+      } catch (err) {
+        container.innerHTML =
+          `<div class="video-error">Failed to load video call.<br/>
+           Please use the latest Chrome/Chromium browser.<br/>
+           ${err.message}</div>`;
+      }
+    };
+</script>
 </body>
 </html>

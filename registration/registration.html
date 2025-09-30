@@ -1,28 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Vital Guard</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-translate-key="register_title">Register - Vital Guard</title>
+    <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
 <div id="navbar-placeholder"></div>
 <div class="container" style="max-width: 500px; margin-top: 5vh;">
-    <h1>Register for Vital Guard</h1>
-    <input type="text" id="fullName" placeholder="Full Name" />
-    <input type="email" id="email" placeholder="Email" />
-    <input type="password" id="password" placeholder="Password" />
-    <button id="registerButton">Register</button>
+    <h1 data-translate-key="register_title">Register for Vital Guard</h1>
+    <input type="text" id="fullName" placeholder="Full Name" data-translate-key="fullname_placeholder" />
+    <input type="email" id="email" placeholder="Email" data-translate-key="email_placeholder" />
+    <input type="password" id="password" placeholder="Password" data-translate-key="password_placeholder" />
+    <button id="registerButton" data-translate-key="register_button">Register</button>
     <p id="message"></p>
     <div class="login-link" style="margin-top: 20px;">
-        <p>Already have an account? <a href="../login/login.html">Login here</a></p>
+        <p data-translate-key="register_have_account">
+            Already have an account?
+            <a href="../login/login.html?lang=en" data-translate-key="register_login_here">Login here</a>
+        </p>
     </div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
-<script src="/js/navbar.js"></script>
+<script src="/js/translator.js" defer></script>
+<script src="/js/navbar.js" defer></script>
 <script src="register.js"></script>
 </body>
 </html>

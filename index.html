@@ -8,24 +8,23 @@
 </head>
 <body>
 <div id="navbar-placeholder"></div>
-
 <div class="container" style="max-width: 800px; margin-top: 10vh;">
     <header>
-        <h1>Vital Guard</h1>
-        <p>Bringing Quality Healthcare to Rural India, Powered by AI.</p>
+        <h1 data-translate-key="home_title">Vital Guard</h1>
+        <p data-translate-key="home_subtitle">Bringing Quality Healthcare to Rural India, Powered by AI.</p>
     </header>
     <main style="margin-top: 40px;">
-        <p>Connect with experienced doctors from the comfort of your home. Our AI-powered assistant will guide you through the first steps.</p>
+        <p data-translate-key="home_desc">Connect with experienced doctors from the comfort of your home. Our AI-powered assistant will guide you through the first steps.</p>
         <div style="margin-top: 30px;">
-            <a href="login/login.html"><button>Login</button></a>
-            <a href="registration/registration.html"><button style="background: #6c757d;">Register</button></a>
+            <a href="login/login.html"><button data-translate-key="login_button">Login</button></a>
+            <a href="registration/registration.html"><button data-translate-key="register_button" style="background: #6c757d;">Register</button></a>
         </div>
     </main>
 </div>
-
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
-<script src="/js/navbar.js"></script>
+<script src="/js/translator.js" defer></script>
+<script src="/js/navbar.js" defer></script>
 </body>
 </html>

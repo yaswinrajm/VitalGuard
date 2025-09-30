@@ -1,30 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - Vital Guard</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-translate-key="patient_dashboard_page_title">Dashboard - Vital Guard</title>
+  <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
-<div id="navbar-placeholder"></div>
+<nav class="main-nav">
+  <div class="nav-brand">
+    <a href="/index.html?lang=en" data-translate-key="nav_vital_guard">Vital Guard</a>
+  </div>
+  <div class="nav-user">
+    <span id="welcomeMessage" data-translate-key="welcome_placeholder">Welcome...</span>
+    <button id="signOutButton" class="nav-signout-btn" data-translate-key="sign_out">Sign Out</button>
+  </div>
+</nav>
 <div class="container">
-  <h1>Patient Dashboard</h1>
+  <h1 id="welcome-header" data-translate-key="patient_dashboard_title">Patient Dashboard</h1>
   <main class="dashboard-layout">
-    <div class="column">
-      <h2>Available Doctors</h2>
+    <section class="column">
+      <h2 id="doctors-header" data-translate-key="available_doctors">Available Doctors</h2>
       <div id="doctor-list-container"></div>
-    </div>
-    <div class="column">
-      <h2>My Appointments</h2>
+    </section>
+    <section class="column">
+      <h2 id="appointments-header" data-translate-key="my_appointments">My Appointments</h2>
       <div id="my-appointments-container"></div>
-    </div>
+    </section>
   </main>
 </div>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
-<script src="/js/navbar.js"></script>
+<script src="/js/translator.js" defer></script>
 <script src="dashboard.js"></script>
 </body>
 </html>

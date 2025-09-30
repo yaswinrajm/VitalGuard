@@ -1,15 +1,14 @@
 // ❗️ PASTE YOUR FIREBASE CONFIG OBJECT HERE
 const firebaseConfig = { apiKey: "AIzaSyCaJYPNxUXLIAjXGJVS4R9hvLeXNXj7yjg",
-                                                     authDomain: "ruralmed-d1d48.firebaseapp.com",
-                                                     projectId: "ruralmed-d1d48",
-                                                     storageBucket: "ruralmed-d1d48.firebasestorage.app",
-                                                     messagingSenderId: "246871415824",
-                                                     appId: "1:246871415824:web:a16171bfb399653ee2fe95" };
+                             authDomain: "ruralmed-d1d48.firebaseapp.com",
+                             projectId: "ruralmed-d1d48",
+                             storageBucket: "ruralmed-d1d48.firebasestorage.app",
+                             messagingSenderId: "246871415824",
+                             appId: "1:246871415824:web:a16171bfb399653ee2fe95" };
 
 if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }
-
 const auth = firebase.auth();
 const db = firebase.firestore();
 const storage = firebase.storage();
